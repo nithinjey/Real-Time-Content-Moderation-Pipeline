@@ -1,0 +1,12 @@
+FROM public.ecr.aws/lambda/python:3.12
+
+RUN mkdir -p /var/task/opt/ml/model
+
+COPY src/inference/lambda_handler.py /var/task/
+COPY src/inference/model_inference.py /var/task/
+COPY models/saved/hate_speech_classifier_model.pkl /var/task/opt/ml/model/
+COPY models/saved/hate_speech_classifier_vectorizer.pkl /var/task/opt/ml/model/
+
+RUN pip install scikit-learn==1.7.2 numpy==2.4.3 pandas boto3 -q
+
+CMD ["lambda_handler.lambda_handler"]

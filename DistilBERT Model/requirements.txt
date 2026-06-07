@@ -1,0 +1,10 @@
+# CPU-only PyTorch (much smaller than GPU version)
+torch==2.5.1+cpu
+
+# Transformers for tokenizer
+transformers==4.35.0
+
+# AWS SDK (usually pre-installed in Lambda but good to specify)
+boto3==1.34.0
+
+numpy==1.26.4

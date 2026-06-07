@@ -1,0 +1,1 @@
+{"class_names": {"0": "hate_speech", "1": "offensive_language", "2": "neither"}, "max_length": 128, "model_version": "1.0"}

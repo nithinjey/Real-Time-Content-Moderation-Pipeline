@@ -1,0 +1,20 @@
+# Use AWS Lambda Python 3.11 base image
+FROM public.ecr.aws/lambda/python:3.11
+
+# Install dependencies
+# Using CPU-only PyTorch to minimize image size
+COPY requirements.txt .
+RUN pip install --no-cache-dir \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -r requirements.txt --target "${LAMBDA_TASK_ROOT}"
+
+# Copy model files from Colab export
+COPY hate_speech_model.pt ${LAMBDA_TASK_ROOT}/
+COPY model_config.json ${LAMBDA_TASK_ROOT}/
+COPY tokenizer/ ${LAMBDA_TASK_ROOT}/tokenizer/
+
+# Copy Lambda handler
+COPY lambda_handler.py ${LAMBDA_TASK_ROOT}/
+
+# Set the CMD to your handler
+CMD [ "lambda_handler.handler" ]
